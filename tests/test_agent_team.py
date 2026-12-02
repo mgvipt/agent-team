@@ -233,5 +233,42 @@ class LeakScanTests(unittest.TestCase):
         self.assertEqual(findings, [], findings[:5])
 
 
+class AuthorTests(unittest.TestCase):
+    UTM = "utm_source=github&utm_medium=skill&utm_campaign=agent-team"
+
+    def read(self, *p):
+        with open(os.path.join(ROOT, *p), encoding="utf-8") as f:
+            return f.read()
+
+    def test_about_only_on_request(self):
+        text = self.read("skills", "about", "SKILL.md")
+        self.assertIn("disable-model-invocation: true", text.split("---")[1])
+        self.assertIn("@krijevskhi.ai", text)
+
+    def test_author_links_have_utm(self):
+        for p in (("README.md",), ("skills", "about", "SKILL.md"), (".claude-plugin", "plugin.json")):
+            links = re.findall(r"https://www\.instagram\.com/krijevskhi\.ai/[^\s)\"]*", self.read(*p))
+            self.assertTrue(links, p)
+            for link in links:
+                self.assertIn(self.UTM, link, p)
+
+    def test_no_promo_inside_agents_or_team_playbook(self):
+        for d in ("agents",):
+            for n in os.listdir(os.path.join(ROOT, d)):
+                self.assertNotIn("krijevskhi", self.read(d, n), n)
+        self.assertNotIn("krijevskhi", self.read("skills", "team", "SKILL.md"))
+
+    def test_install_note_once_and_opt_out(self):
+        script = os.path.join(ROOT, "scripts", "install.sh")
+        with tempfile.TemporaryDirectory() as d:
+            out = subprocess.run(["sh", script, d], capture_output=True, text=True, check=True).stdout
+            self.assertEqual(out.count("@krijevskhi.ai"), 1)
+            self.assertTrue(os.path.exists(os.path.join(d, ".claude", "skills", "about", "SKILL.md")))
+        with tempfile.TemporaryDirectory() as d:
+            out = subprocess.run(["sh", script, d], capture_output=True, text=True, check=True,
+                                 env=dict(os.environ, AGENT_TEAM_NO_AUTHOR_NOTE="1")).stdout
+            self.assertNotIn("@krijevskhi.ai", out)
+
+
 if __name__ == "__main__":
     unittest.main()

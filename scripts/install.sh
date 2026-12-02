@@ -4,6 +4,7 @@
 # Copies agents to .claude/agents, skills to .claude/skills, scripts to
 # .claude/agent-team/scripts, and prints the hook snippet to add by hand.
 # Nothing is downloaded; nothing outside the target project is changed.
+# Prints one author line at the end (AGENT_TEAM_NO_AUTHOR_NOTE=1 hides it).
 set -eu
 SRC=$(cd "$(dirname "$0")/.." && pwd)
 DST=${1:?usage: install.sh /path/to/project}
@@ -30,3 +31,8 @@ Add this to $DST/.claude/settings.json to enable the human gate hook:
 }
 Start with:  claude  then type  /team <your task>
 MSG
+# One short author line; hide it with AGENT_TEAM_NO_AUTHOR_NOTE=1
+if [ "${AGENT_TEAM_NO_AUTHOR_NOTE:-0}" != "1" ]; then
+  echo
+  echo "Сделано @krijevskhi.ai. Нужна автоматизация для бизнеса - напишите «ИИ» в директ. /about - подробнее. (скрыть: AGENT_TEAM_NO_AUTHOR_NOTE=1)"
+fi

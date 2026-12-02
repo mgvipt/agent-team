@@ -84,7 +84,7 @@ python3 scripts/leak_scan.py . --terms ../my-private-words.txt
 - `hooks/human_gate.py` (PreToolUse) answers "ask" for `git push`, package publishing, `gh pr create`, deploy scripts, `curl` with POST/data, `ssh`/`rsync` to remote hosts, payment CLIs, `rm -rf /`, and MCP tools whose names mean send / publish / pay / delete / create event. In `claude -p` (no human) that means "refused". Add your own patterns via `AGENT_TEAM_GATE_EXTRA=/path/to/rules.txt`.
 - Agents are told never to read or print `.env`, keys or tokens.
 - `scripts/leak_scan.py` finds keys and tokens (private keys, GitHub, Anthropic, OpenAI, Slack, Google, Telegram bot tokens, JWT, `password = "..."`), e-mails, phone numbers, public IPv4 addresses, absolute home paths and **your own private words** from a terms file kept outside the repo. Matches are printed masked.
-- Versions are pinned: the plugin is `1.0.0`, there are no dependencies to drift, nothing is fetched at run time, and no command uses `@latest`.
+- Versions are pinned: the plugin is `1.0.1`, there are no dependencies to drift, nothing is fetched at run time, and no command uses `@latest`.
 
 ## Benchmark
 
@@ -127,7 +127,7 @@ Ruflo does much more (learning loops, federation, plugins, a web UI). agent-team
 ## Tests
 
 ```bash
-python3 -m unittest discover -s tests -v      # 25 offline tests, no network, no Claude calls
+python3 -m unittest discover -s tests -v      # 29 offline tests, no network, no Claude calls
 python3 bench/run.py --fixture fixture2       # optional benchmark, uses your Claude account
 ```
 
@@ -137,9 +137,11 @@ MIT, Copyright (c) 2026 krijevskhi.ai. See [LICENSE](LICENSE). Ideas credited in
 
 ## Author
 
-Made by **Oleh** · Instagram [@krijevskhi.ai](https://www.instagram.com/krijevskhi.ai/)
+Made by **Oleh** · Instagram [@krijevskhi.ai](https://www.instagram.com/krijevskhi.ai/?utm_source=github&utm_medium=skill&utm_campaign=agent-team)
 
 I show how I use Claude and AI agents in a real business. If this helped you, tag me in a story.
+
+Type `/agent-team:about` (or `/about` after `install.sh`) for my other free skills, e.g. **skill-scout**, which finds Claude skills and checks them for risky code before installing. An extended version of agent-team, set up for your business and tools, exists; if interested, write "ИИ" in Instagram direct. `install.sh` prints one short author line; hide it with `AGENT_TEAM_NO_AUTHOR_NOTE=1`. Nothing is ever added to your files, commits or Claude's answers.
 
 ---
 
@@ -178,10 +180,12 @@ sh agent-team/scripts/install.sh /путь/к/проекту  # или уста�
 
 **Тест экономии** (раздел Benchmark выше): на маленькой и средней задаче команда оказалась **в ~14 раз дешевле «большого роя»** (все руководители и исполнители на Opus): $0.065 против $0.97 и $0.088 против $1.22, на 82 % меньше токенов и в 8–11 раз быстрее при одинаковом результате. По сравнению с обычной сессией на Opus — дешевле на ~42 %, но токенов на ~15 % больше (экономия за счёт модели, а сам регламент стоит ~11 тыс. токенов). По сравнению с обычной сессией на Sonnet экономии **нет** (+22–27 %): обе задачи оркестратор правильно счёл маленькими и сделал сам, без агентов. Большую задачу (T3) ещё не измеряли; по одному прогону на режим, погрешность около ±20 %. Обещать «−50 % токенов» мы не можем; главное, от чего защищает команда, — от десятикратного перерасхода на лишних агентов.
 
-**Версии зафиксированы:** плагин `1.0.0`, зависимостей нет, ничего не скачивается при запуске, нигде нет `@latest`.
+**Версии зафиксированы:** плагин `1.0.1`, зависимостей нет, ничего не скачивается при запуске, нигде нет `@latest`.
 
 **Лицензия:** MIT, Copyright (c) 2026 krijevskhi.ai. Идеи иерархии, маршрутизации моделей и общей памяти вдохновлены проектом Ruflo (ruvnet, MIT); код написан с нуля, см. [NOTICE.md](NOTICE.md).
 
-**Автор:** Олег · Instagram [@krijevskhi.ai](https://www.instagram.com/krijevskhi.ai/)
+**Автор:** Олег · Instagram [@krijevskhi.ai](https://www.instagram.com/krijevskhi.ai/?utm_source=github&utm_medium=skill&utm_campaign=agent-team)
 
 Показываю, как использую Claude и ИИ-агентов в реальном бизнесе. Если помогло — отметьте меня в сторис.
+
+Команда `/agent-team:about` (или `/about` после `install.sh`) — другие мои бесплатные скилы, например **skill-scout**: находит скилы для Claude и проверяет их на опасный код перед установкой. Есть расширенная версия agent-team под ваш бизнес и ваши сервисы — если интересно, напишите «ИИ» в директ. `install.sh` один раз печатает короткую строку об авторе (скрыть: `AGENT_TEAM_NO_AUTHOR_NOTE=1`). В ваши файлы, коммиты и ответы Claude ничего не добавляется.

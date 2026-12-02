@@ -1,10 +1,10 @@
 {
   "name": "agent-team",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A lean hierarchical agent team for Claude Code: 1 orchestrator, 4 leads, 12 specialists, per-task model routing (Haiku/Sonnet/Opus), shared Markdown memory, file locks and a human approval gate. No runtime, no npm, no telemetry.",
   "author": {
     "name": "krijevskhi.ai",
-    "url": "https://www.instagram.com/krijevskhi.ai/"
+    "url": "https://www.instagram.com/krijevskhi.ai/?utm_source=github&utm_medium=skill&utm_campaign=agent-team"
   },
   "license": "MIT",
   "keywords": ["agents", "orchestration", "model-routing", "subagents", "claude-code"]

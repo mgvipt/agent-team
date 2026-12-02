@@ -9,7 +9,7 @@
       "name": "agent-team",
       "source": "./",
       "description": "Lean hierarchical agent team with model routing, Markdown memory, file locks and a human approval gate.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }
