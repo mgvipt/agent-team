@@ -4,7 +4,7 @@
 2. `python3 scripts/leak_scan.py . --terms <private-words-file-outside-the-repo>` prints 0 findings,
    and the same for history: `git log -p --all | python3 scripts/leak_scan.py /dev/stdin`.
 3. Replace `<you>` in README install commands with the real GitHub account.
-4. Push and create a release tag `v1.0.1` (pinned installs point at tags or commits).
+4. Push and create a release tag `v1.0.2` (pinned installs point at tags or commits).
 
 ## Author links per channel
 

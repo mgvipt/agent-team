@@ -28,7 +28,8 @@ BASH_RULES = [
     (r"\bwget\b.*--post", "sends data to a server"),
     (r"\b(sendmail|mailx?|mutt|swaks)\b", "sends e-mail"),
     (r"\b(ssh|scp|rsync)\b.*@", "touches a remote machine"),
-    (r"\bstripe\b|\bpaypal\b|\bpayment|\binvoice\b|\bpayout\b", "may move money"),
+    # payment CLIs and payment APIs; plain words like "invoice" in local code are not gated
+    (r"(^|[\s;&|])stripe\s+[a-z]|\bapi(-m)?\.(stripe|paypal|sandbox\.paypal)\.com\b", "may move money"),
     (r"\brm\s+-[a-z]*r[a-z]*f?\s+(/|~|\$HOME)(\s|$)", "deletes a whole tree"),
 ]
 

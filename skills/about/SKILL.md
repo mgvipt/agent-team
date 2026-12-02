@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Print the text below as is (in the user's language: Russian block for Russian/Ukrainian speakers, English otherwise). Do not add anything to the user's files, do not open links, do not repeat it later in the conversation.
 
-**agent-team 1.0.1**: a lean team of Claude Code agents with per-task model routing, shared Markdown memory, file locks and a human approval gate. MIT licence.
+**agent-team 1.0.2**: a lean team of Claude Code agents with per-task model routing, shared Markdown memory, file locks and a human approval gate. MIT licence.
 
 Made by **@krijevskhi.ai** (Oleh). I build AI agents and automation for real businesses and show how in my Instagram.
 
@@ -16,7 +16,7 @@ Made by **@krijevskhi.ai** (Oleh). I build AI agents and automation for real bus
 
 ---
 
-**agent-team 1.0.1**: компактная команда агентов Claude Code с выбором модели под задачу, общей памятью в Markdown, замками на файлы и подтверждением человеком. Лицензия MIT.
+**agent-team 1.0.2**: компактная команда агентов Claude Code с выбором модели под задачу, общей памятью в Markdown, замками на файлы и подтверждением человеком. Лицензия MIT.
 
 Сделано **@krijevskhi.ai** (Олег). Делаю ИИ-агентов и автоматизацию для реального бизнеса и показываю это в Instagram.
 

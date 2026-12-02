@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 - 2026-12-02
+- Human gate: the "money" rule matched any command containing words like `invoice` or `payment` (for example
+  running local code with an `Invoice` class), so such commands were refused in `claude -p`. It now matches the
+  Stripe CLI and Stripe/PayPal API hosts only. Tests cover both sides.
+- Benchmark: third, larger task `bench/fixture3` (refactor + 3 bugs + 5 features across 6 modules, 29 tests).
+
 ## 1.0.1 - 2026-12-02
 - `/about` command (author, other free skills, links); shown only when called.
 - `install.sh` prints one author line at the end; `AGENT_TEAM_NO_AUTHOR_NOTE=1` hides it.

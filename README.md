@@ -84,11 +84,11 @@ python3 scripts/leak_scan.py . --terms ../my-private-words.txt
 - `hooks/human_gate.py` (PreToolUse) answers "ask" for `git push`, package publishing, `gh pr create`, deploy scripts, `curl` with POST/data, `ssh`/`rsync` to remote hosts, payment CLIs, `rm -rf /`, and MCP tools whose names mean send / publish / pay / delete / create event. In `claude -p` (no human) that means "refused". Add your own patterns via `AGENT_TEAM_GATE_EXTRA=/path/to/rules.txt`.
 - Agents are told never to read or print `.env`, keys or tokens.
 - `scripts/leak_scan.py` finds keys and tokens (private keys, GitHub, Anthropic, OpenAI, Slack, Google, Telegram bot tokens, JWT, `password = "..."`), e-mails, phone numbers, public IPv4 addresses, absolute home paths and **your own private words** from a terms file kept outside the repo. Matches are printed masked.
-- Versions are pinned: the plugin is `1.0.1`, there are no dependencies to drift, nothing is fetched at run time, and no command uses `@latest`.
+- Versions are pinned: the plugin is `1.0.2`, there are no dependencies to drift, nothing is fetched at run time, and no command uses `@latest`.
 
 ## Benchmark
 
-Two tasks, each run once per mode in a fresh copy (`bench/run.py`), Claude Code 2.1, 2026-12-02. Cost is Claude Code's own API-price estimate (`total_cost_usd`); tokens include cache reads. Every run passed the tests. Raw data: `bench/results.jsonl`.
+Three tasks, each run once per mode in a fresh copy (`bench/run.py`), Claude Code 2.1, 2026-12-02. Cost is Claude Code's own API-price estimate (`total_cost_usd`); tokens include cache reads. Every run passed the tests. Raw data: `bench/results.jsonl`.
 
 | Task | Mode | Cost, $ | Tokens | Time, s |
 |---|---|---|---|---|
@@ -100,14 +100,19 @@ Two tasks, each run once per mode in a fresh copy (`bench/run.py`), Claude Code 
 | | one session, Sonnet | 0.072 | 89.4k | 16 |
 | | "big swarm": all leads + 8 specialists, all Opus | 1.224 | 586k | 182 |
 | | **agent-team** (routed) | **0.088** | 104.7k | 16 |
+| large: money refactor + 3 bugs + 5 features in 6 modules, 29 tests (`bench/fixture3`) | one session, Opus | 0.301 | 140.7k | 47 |
+| | one session, Sonnet | 0.127 | 104.6k | 27 |
+| | "big swarm": all leads + 8 specialists, all Opus | 1.483 | 955k | 138 |
+| | **agent-team** (routed) | **0.214** | 165.2k | 51 |
 
 What this shows, honestly:
-- **Against a big always-on swarm** the sized team is **~14x cheaper (-93 %)**, uses **~82 % fewer tokens** and is **8-11x faster** with the same result. That is the cost of calling agents you do not need.
-- **Against one Opus session** it is **~42 % cheaper** and faster, but uses ~15 % *more* tokens: the saving comes from the cheaper model, the playbook itself costs ~11k tokens to load.
-- **Against one Sonnet session** there is **no saving**: it is 22-27 % more expensive, for the same playbook overhead. On both tasks the orchestrator correctly decided they were small enough to do itself and called no agents.
-- Not measured yet: a genuinely large (T3) task where leads and parallel specialists are actually used. One run per mode, so expect +/-20 % noise.
+- **Against a big always-on swarm** the sized team is **7-14x cheaper (-86 to -93 %)**, uses **~82 % fewer tokens** and is **2.7-11x faster** with the same result (all tests pass). That is the cost of calling agents you do not need.
+- **Against one Opus session** it is **29-42 % cheaper**, but uses 15-17 % *more* tokens and is not faster on the large task: the saving comes from the cheaper model, the playbook itself costs ~11k tokens to load.
+- **Against one Sonnet session** there is **no saving**: it is 22-68 % more expensive (on the large task $0.214 vs $0.127, 58 % more tokens, twice as slow).
+- On the small and medium tasks the orchestrator said it did the work itself, with no agents. On the large task `route.py` suggests tier T3 with Haiku and Opus agents, yet only Sonnet tokens appear in the report, so no Haiku or Opus agent ran (Claude Code's report does not show whether Sonnet sub-agents were used). The "full team" path with mixed models is still not measured on a real T3 job.
+- One run per mode, so expect +/-20 % noise. During the large-task swarm run, the 1.0.1 approval hook wrongly refused two local commands because they contained the word "invoice"; fixed in 1.0.2. Total cost of the large-task runs: $2.13.
 
-So the claim "-50 % tokens" is not something we can promise. What agent-team reliably prevents is the 10x waste of over-staffing; on small tasks just use one Sonnet session.
+So the claim "-50 % tokens" is not something we can promise. What agent-team reliably prevents is the 7-14x waste of over-staffing; for a single, well-described coding task, one Sonnet session is the cheapest option.
 
 ## Compared with Ruflo
 
@@ -128,7 +133,7 @@ Ruflo does much more (learning loops, federation, plugins, a web UI). agent-team
 
 ```bash
 python3 -m unittest discover -s tests -v      # 29 offline tests, no network, no Claude calls
-python3 bench/run.py --fixture fixture2       # optional benchmark, uses your Claude account
+python3 bench/run.py --fixture fixture3       # optional benchmark, uses your Claude account
 ```
 
 ## License
@@ -178,9 +183,9 @@ sh agent-team/scripts/install.sh /путь/к/проекту  # или уста�
 ```
 Запуск: `/agent-team:team <задача>` или `claude --agent agent-team:orchestrator`.
 
-**Тест экономии** (раздел Benchmark выше): на маленькой и средней задаче команда оказалась **в ~14 раз дешевле «большого роя»** (все руководители и исполнители на Opus): $0.065 против $0.97 и $0.088 против $1.22, на 82 % меньше токенов и в 8–11 раз быстрее при одинаковом результате. По сравнению с обычной сессией на Opus — дешевле на ~42 %, но токенов на ~15 % больше (экономия за счёт модели, а сам регламент стоит ~11 тыс. токенов). По сравнению с обычной сессией на Sonnet экономии **нет** (+22–27 %): обе задачи оркестратор правильно счёл маленькими и сделал сам, без агентов. Большую задачу (T3) ещё не измеряли; по одному прогону на режим, погрешность около ±20 %. Обещать «−50 % токенов» мы не можем; главное, от чего защищает команда, — от десятикратного перерасхода на лишних агентов.
+**Тест экономии** (раздел Benchmark выше, три задачи: маленькая, средняя и большая — рефакторинг денег, 3 бага и 5 функций в 6 модулях, 29 тестов). Против «большого роя» (все руководители и исполнители на Opus) команда **в 7–14 раз дешевле**: $0.065 против $0.97, $0.088 против $1.22, $0.214 против $1.48; на ~82 % меньше токенов и в 2,7–11 раз быстрее при одинаковом результате. Против обычной сессии на Opus — дешевле на 29–42 %, но токенов на 15–17 % больше (экономия за счёт модели, сам регламент стоит ~11 тыс. токенов). Против обычной сессии на Sonnet экономии **нет**: дороже на 22–68 % (на большой задаче $0.214 против $0.127). На маленькой и средней задаче оркестратор сделал всё сам, без агентов; на большой `route.py` советует уровень T3 с агентами на Haiku и Opus, но в отчёте только токены Sonnet — агенты на Haiku/Opus не запускались. Режим «вся команда» со смешанными моделями на настоящей T3-задаче пока не измерен. По одному прогону на режим, погрешность около ±20 %. Обещать «−50 % токенов» мы не можем; главное, от чего защищает команда, — от 7–14-кратного перерасхода на лишних агентов, а для одной понятной задачи дешевле всего одна сессия на Sonnet.
 
-**Версии зафиксированы:** плагин `1.0.1`, зависимостей нет, ничего не скачивается при запуске, нигде нет `@latest`.
+**Версии зафиксированы:** плагин `1.0.2`, зависимостей нет, ничего не скачивается при запуске, нигде нет `@latest`.
 
 **Лицензия:** MIT, Copyright (c) 2026 krijevskhi.ai. Идеи иерархии, маршрутизации моделей и общей памяти вдохновлены проектом Ruflo (ruvnet, MIT); код написан с нуля, см. [NOTICE.md](NOTICE.md).
 

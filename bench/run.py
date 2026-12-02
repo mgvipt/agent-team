@@ -11,7 +11,7 @@ Each run gets a fresh copy of bench/fixture in a temp folder, only project
 settings, no MCP servers. Tokens, cost and time come from Claude Code's own
 `--output-format json` report; correctness = the fixture's unit tests.
 
-Usage: python3 bench/run.py [solo swarm routed] [--fixture fixture|fixture2] [--reps 1] [--budget 5] [--strong opus]
+Usage: python3 bench/run.py [solo swarm routed] [--fixture fixture|fixture2|fixture3] [--reps 1] [--budget 5] [--strong opus]
 Costs real usage of your Claude account (a few dollars at API prices).
 """
 import argparse
@@ -30,6 +30,10 @@ TASKS = {
                 "(run: python3 -m unittest discover -s tests). Do not change the tests."),
     "fixture2": ("Do everything described in TASK.md (two bugs and three features across todo/models.py, "
                  "todo/storage.py and todo/cli.py). All tests must pass: python3 -m unittest discover -s tests. "
+                 "Do not change the tests."),
+    "fixture3": ("Do everything described in TASK.md: a money refactor (new invoicer/money.py, Decimal everywhere), "
+                 "three bugs and five features across the six modules of invoicer/ (models, pricing, discounts, "
+                 "storage, report, cli). All 29 tests in tests/ must pass: python3 -m unittest discover -s tests. "
                  "Do not change the tests."),
 }
 

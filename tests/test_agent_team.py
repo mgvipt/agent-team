@@ -172,12 +172,15 @@ class GateTests(unittest.TestCase):
     def test_dangerous_bash_asks(self):
         for cmd in ["git push origin main", "npm publish", "gh pr create -t x", "./deploy.sh web",
                     "curl -X POST https://api.example.com/v1", "curl -d a=1 https://example.com",
-                    "docker push img", "terraform apply", "rsync -a . user" + "@host:/srv"]:
+                    "docker push img", "terraform apply", "rsync -a . user" + "@host:/srv",
+                    "stripe payouts create --amount 100", "curl https://api.stripe.com/v1/charges -u key:"]:
             self.assertIsNotNone(self.ask("Bash", command=cmd), cmd)
 
     def test_safe_bash_passes(self):
         for cmd in ["git status", "git commit -m x", "pytest -q", "ls -la", "curl -s https://example.com",
-                    "python3 deploy_notes.py"]:
+                    "python3 deploy_notes.py",
+                    "python3 -c 'from invoicer.models import Invoice; print(Invoice)'",
+                    "grep -rn payment_status src/", "python3 -m unittest tests/test_pricing.py"]:
             self.assertIsNone(self.ask("Bash", command=cmd), cmd)
 
     def test_mcp_tools(self):

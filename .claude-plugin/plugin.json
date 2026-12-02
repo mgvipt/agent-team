@@ -1,6 +1,6 @@
 {
   "name": "agent-team",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A lean hierarchical agent team for Claude Code: 1 orchestrator, 4 leads, 12 specialists, per-task model routing (Haiku/Sonnet/Opus), shared Markdown memory, file locks and a human approval gate. No runtime, no npm, no telemetry.",
   "author": {
     "name": "krijevskhi.ai",
