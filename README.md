@@ -51,7 +51,7 @@ Requirements: Claude Code, Python 3.8+.
 
 **As a plugin (recommended)**
 ```bash
-git clone https://github.com/<you>/agent-team
+git clone https://github.com/mgvipt/agent-team
 claude --plugin-dir ./agent-team          # try it for one session
 # or install permanently:
 #   /plugin marketplace add ./agent-team
@@ -177,7 +177,7 @@ Type `/agent-team:about` (or `/about` after `install.sh`) for my other free skil
 
 **Установка**
 ```bash
-git clone https://github.com/<you>/agent-team
+git clone https://github.com/mgvipt/agent-team
 claude --plugin-dir ./agent-team                 # попробовать в одной сессии
 sh agent-team/scripts/install.sh /путь/к/проекту  # или установить в один проект
 ```
