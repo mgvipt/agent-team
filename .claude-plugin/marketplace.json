@@ -1,0 +1,15 @@
+{
+  "name": "agent-team-local",
+  "description": "Local marketplace for the agent-team plugin.",
+  "owner": {
+    "name": "krijevskhi.ai"
+  },
+  "plugins": [
+    {
+      "name": "agent-team",
+      "source": "./",
+      "description": "Lean hierarchical agent team with model routing, Markdown memory, file locks and a human approval gate.",
+      "version": "1.0.0"
+    }
+  ]
+}

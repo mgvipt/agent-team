@@ -1,0 +1,11 @@
+# agent-team working state (memory, handoffs, locks) of whoever uses the repo
+.team/
+# benchmark scratch output
+bench/results.jsonl.tmp
+__pycache__/
+*.pyc
+# never commit private words lists for the leak scan
+*.terms
+leak-terms*.txt
+.env
+.env.*
